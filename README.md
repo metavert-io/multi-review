@@ -9,7 +9,7 @@ other's results. Two of them are enough to start; the default is Claude and Code
 what, with each finding only one reviewer reported checked by the others. You also get a log that shows, on your own
 code, which reviewers are worth running.
 
-https://github.com/user-attachments/assets/01bfd629-b5fc-4502-b1e7-886e20893971
+https://github.com/user-attachments/assets/c1967b24-3a0d-40ee-b390-831fea4d2caa
 
 ## Install
 As a plugin:
