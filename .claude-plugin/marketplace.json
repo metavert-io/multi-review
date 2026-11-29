@@ -1,0 +1,11 @@
+{
+  "name": "multi-review",
+  "owner": { "name": "Metavert LLC" },
+  "plugins": [
+    {
+      "name": "multi-review",
+      "source": "./",
+      "description": "Blind code review by two or three models at once, merged, cross-checked and logged."
+    }
+  ]
+}

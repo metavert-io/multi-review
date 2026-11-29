@@ -1,0 +1,10 @@
+{
+  "name": "multi-review",
+  "version": "0.1.0",
+  "description": "Blind code review by two or three models at once (Claude Code, OpenAI Codex, Google Gemini through Antigravity), merged, cross-checked and logged so the reviewers can be compared over time.",
+  "author": { "name": "Metavert LLC" },
+  "homepage": "https://github.com/metavert-io/multi-review",
+  "repository": "https://github.com/metavert-io/multi-review",
+  "license": "MIT",
+  "keywords": ["code-review", "codex", "gemini", "multi-model", "review"]
+}

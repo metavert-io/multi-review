@@ -1,0 +1,8 @@
+{
+  "reviewers": ["claude", "codex"],
+  "log_dir": "~/.local/share/multi-review",
+  "claude_level": "high",
+  "codex_skip": ["~/code/client-work/*"],
+  "gemini_skip": ["~/code/client-work/*"],
+  "gemini_model": "gemini-4-neon-high"
+}

@@ -1,0 +1,665 @@
+{
+  "format": "multi-review-results/1",
+  "label": "metavert-2026-11",
+  "exported": "2026-11-29",
+  "cases": [
+    {
+      "case": "curl:9ce01c5",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 108.0,
+          "new_tokens": 97638,
+          "processed_tokens": 762495,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 39.0,
+          "new_tokens": 25266,
+          "processed_tokens": 129586,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 213.0,
+          "new_tokens": 269031,
+          "processed_tokens": 2586716,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "django:1a9fba7",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 203.0,
+          "new_tokens": 123803,
+          "processed_tokens": 993531,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 54.0,
+          "new_tokens": 32587,
+          "processed_tokens": 176971,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 287.0,
+          "new_tokens": 136267,
+          "processed_tokens": 901797,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "fish-shell:abaf54f",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 354.0,
+          "new_tokens": 184689,
+          "processed_tokens": 2749006,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 68.0,
+          "new_tokens": 37989,
+          "processed_tokens": 249573,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 399.0,
+          "new_tokens": 295266,
+          "processed_tokens": 3283485,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "go:819934f",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 100.0,
+          "new_tokens": 93261,
+          "processed_tokens": 758018,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 31.0,
+          "new_tokens": 27289,
+          "processed_tokens": 113561,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 157.0,
+          "new_tokens": 55327,
+          "processed_tokens": 182809,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "go:e51216d",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 253.0,
+          "new_tokens": 130802,
+          "processed_tokens": 1073146,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 56.0,
+          "new_tokens": 42639,
+          "processed_tokens": 149263,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 473.0,
+          "new_tokens": 196509,
+          "processed_tokens": 1323552,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "haproxy:25a11d3",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 104.0,
+          "new_tokens": 104994,
+          "processed_tokens": 866291,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 45.0,
+          "new_tokens": 39101,
+          "processed_tokens": 273213,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 424.0,
+          "new_tokens": 410438,
+          "processed_tokens": 2949953,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "haproxy:6c706c1",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 175.0,
+          "new_tokens": 120877,
+          "processed_tokens": 978978,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 58.0,
+          "new_tokens": 40696,
+          "processed_tokens": 276984,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 449.0,
+          "new_tokens": 328908,
+          "processed_tokens": 4192406,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "hearthloom:5e18bf9",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 191.0,
+          "new_tokens": 123198,
+          "processed_tokens": 1348889,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 148.0,
+          "new_tokens": 76773,
+          "processed_tokens": 569829,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 371.0,
+          "new_tokens": 315035,
+          "processed_tokens": 4569831,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "hearthloom:9f3194e",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "failed",
+          "status": "failed",
+          "secs": null,
+          "new_tokens": 212412,
+          "processed_tokens": 2049214,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 132.0,
+          "new_tokens": 70959,
+          "processed_tokens": 567855,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 357.0,
+          "new_tokens": 361106,
+          "processed_tokens": 3231561,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "hearthloom:b172077",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 269.0,
+          "new_tokens": 139345,
+          "processed_tokens": 1921935,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 129.0,
+          "new_tokens": 83328,
+          "processed_tokens": 614528,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 380.0,
+          "new_tokens": 383683,
+          "processed_tokens": 3973290,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "metarush:26ee7ae",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 163.0,
+          "new_tokens": 97311,
+          "processed_tokens": 716665,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 151.0,
+          "new_tokens": 76220,
+          "processed_tokens": 469052,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 347.0,
+          "new_tokens": 254200,
+          "processed_tokens": 1695834,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "metarush:4591a01",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 167.0,
+          "new_tokens": 108363,
+          "processed_tokens": 1294017,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 102.0,
+          "new_tokens": 68053,
+          "processed_tokens": 387157,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 325.0,
+          "new_tokens": 426653,
+          "processed_tokens": 3856256,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "metarush:6ba3e2c",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 359.0,
+          "new_tokens": 200042,
+          "processed_tokens": 3952652,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 226.0,
+          "new_tokens": 158949,
+          "processed_tokens": 2168805,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 659.0,
+          "new_tokens": 1017886,
+          "processed_tokens": 12781365,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "metarush:7007a40",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 451.0,
+          "new_tokens": 210370,
+          "processed_tokens": 2029213,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 199.0,
+          "new_tokens": 132783,
+          "processed_tokens": 1287727,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 398.0,
+          "new_tokens": 410360,
+          "processed_tokens": 4186548,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "metarush:d38f3ec",
+      "reviewed": "2026-11-12",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 333.0,
+          "new_tokens": 148373,
+          "processed_tokens": 1936352,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 229.0,
+          "new_tokens": 116909,
+          "processed_tokens": 860717,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 426.0,
+          "new_tokens": 377921,
+          "processed_tokens": 3663060,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high"
+        }
+      }
+    },
+    {
+      "case": "portage:126553a",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "partial",
+          "status": "ok",
+          "secs": 291.0,
+          "new_tokens": 144215,
+          "processed_tokens": 1775942,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "no",
+          "status": "ok",
+          "secs": 77.0,
+          "new_tokens": 45264,
+          "processed_tokens": 275408,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 361.0,
+          "new_tokens": 279760,
+          "processed_tokens": 3894369,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "router:f6836fa",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 123.0,
+          "new_tokens": 108959,
+          "processed_tokens": 963197,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 40.0,
+          "new_tokens": 33686,
+          "processed_tokens": 202646,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 260.0,
+          "new_tokens": 210710,
+          "processed_tokens": 1399416,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    },
+    {
+      "case": "sudo-rs:44d9512",
+      "reviewed": "2026-11-28",
+      "arms": {
+        "claude": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 114.0,
+          "new_tokens": 97566,
+          "processed_tokens": 638727,
+          "engine": "built-in code-review",
+          "model": "claude-opus-5-5",
+          "level": "high"
+        },
+        "codex": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 45.0,
+          "new_tokens": 33724,
+          "processed_tokens": 159420,
+          "engine": "codex review",
+          "model": "gpt-6-astra",
+          "cli": "codex-cli 0.167.0",
+          "model_reasoning_effort": "high"
+        },
+        "gemini": {
+          "caught": "yes",
+          "status": "ok",
+          "secs": 241.0,
+          "new_tokens": 158164,
+          "processed_tokens": 729047,
+          "engine": "agy prompted review (read-only copy)",
+          "model": "gemini-4-neon-high",
+          "cli": "agy 1.5.19"
+        }
+      }
+    }
+  ]
+}

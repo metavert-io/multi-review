@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["real", "not-a-bug", "taste", "unsure"]},
+          "note": {"type": "string"}
+        },
+        "required": ["finding", "verdict", "note"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["verdicts"],
+  "additionalProperties": false
+}
