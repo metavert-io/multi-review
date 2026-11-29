@@ -1,11 +1,12 @@
 {
   "name": "multi-review",
   "owner": { "name": "Metavert LLC" },
+  "description": "multi-review: blind code review by two or three different models, so a second model checks what your coding agent wrote.",
   "plugins": [
     {
       "name": "multi-review",
       "source": "./",
-      "description": "Blind code review by two or three models at once, merged, cross-checked and logged."
+      "description": "Have a different model check what your coding agent wrote: blind reviews, merged, cross-checked and logged."
     }
   ]
 }

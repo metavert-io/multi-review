@@ -1,7 +1,7 @@
 {
   "name": "multi-review",
   "version": "0.1.0",
-  "description": "Blind code review by two or three models at once (Claude Code, OpenAI Codex, Google Gemini through Antigravity), merged, cross-checked and logged so the reviewers can be compared over time.",
+  "description": "Different models catch different bugs. Have Claude Code, OpenAI Codex and Google Gemini (through Antigravity) review the same change blind and at once: one merged list, each lone finding cross-checked by the others, and a log showing which reviewers pay off on your code.",
   "author": { "name": "Metavert LLC" },
   "homepage": "https://github.com/metavert-io/multi-review",
   "repository": "https://github.com/metavert-io/multi-review",

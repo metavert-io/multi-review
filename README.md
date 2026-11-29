@@ -1,13 +1,71 @@
 # multi-review
 
-Code review by two or three different models at once, for [Claude Code](https://claude.com/claude-code). Claude
-Code's built-in reviewer, OpenAI's [Codex](https://github.com/openai/codex) and Google's Gemini (through the
-[Antigravity CLI](https://antigravity.google/), `agy`) each review the same change without seeing the others' results.
-Their findings are merged into one list that shows who found what. Each finding only one reviewer reported is checked
-by the others, and every finding is logged with what you decided, so over time you can see what each reviewer adds.
+**Have a different model check what your coding agent wrote.**
 
-Different models miss different things. On the 18 known bugs in this repository's benchmark (real bugs that a later
-commit fixed, in curl, Django, Go, HAProxy, sudo-rs and others), one run each, November 2026:
+multi-review is a skill and plugin for [Claude Code](https://claude.com/claude-code). It has Claude Code's own
+reviewer, OpenAI's [Codex](https://github.com/openai/codex) and Google's Gemini (through the
+[Antigravity CLI](https://antigravity.google/), `agy`) review the same change at the same time, without seeing each
+other's results. Two of them are enough to start; the default is Claude and Codex. You get one list showing who found
+what, with each finding only one reviewer reported checked by the others. You also get a log that shows, on your own
+code, which reviewers are worth running.
+
+## Why
+When agents write most of the code, review is where their mistakes get caught, and nobody reads every line at the
+speed an agent writes them. The easy reviewer is the agent that wrote the code, for example Claude Code's
+`/code-review` on code Claude Code wrote. A model checking its own kind of work tends to miss what it missed the
+first time.
+
+Different models do find different bugs. We ran 33 reviews of our own work in November 2026: changes Claude Code
+wrote, each reviewed by both Claude and Codex.
+- About one in eight confirmed findings was found by both reviewers.
+- In 12 of the 33 reviews, one reviewer found a high-severity bug the other missed. Every one of those was a
+  security bug.
+- Running the same reviewer again was mostly no substitute. We ran five known-bug cases three times with each
+  reviewer. On average, a second reviewer added about three times as many new issues as a second run of the same
+  reviewer did. Claude was the exception: its results vary so much between runs that a second run of Claude added
+  about as much as another reviewer.
+
+Running more reviewers by hand has its own problems:
+- **It's tedious.** You point each CLI at the same change and get three reports in three formats, with the same bug
+  described three ways.
+- **It's noisy.** More reviewers means more findings to sort, and many of a reviewer's lone findings are wrong or a
+  matter of taste. The other model disputed about a quarter of Claude's and 6% of Codex's.
+- **It's risky.** Another vendor's agent can edit your checkout, and `agy` runs a repository's own hooks without
+  asking. Some code, a client's for example, mustn't go to every provider.
+
+And no benchmark, ours below included, can tell you whether an extra reviewer earns its tokens on your code. Only
+your own reviews can.
+
+## What it does
+Ask Claude Code to "multi-review my changes", and it does five things:
+1. **Runs the reviewers blind and at the same time.** The reviews take about as long as the slowest one.
+2. **Merges their findings by root cause** into one table, most severe first. Every reviewer's findings are graded on
+   the same severity scale, and the table shows who found each one.
+3. **Cross-checks the findings only one reviewer reported.** Each goes to the other reviewers, who judge it real, not
+   a bug, taste or unsure. You start from what two models agree on and spend your attention on the disputes. Disputed
+   findings are shown, never dropped: in our trial, checkers rejected findings that turned out to be the real bug.
+4. **Keeps the reviewers from changing your code.** Codex and Gemini run read-only. Claude's reviewer works in your
+   checkout, so the checkout is compared before and after it runs. Each repository's code also stays away from any
+   provider you've ruled out for it.
+5. **Logs every finding and your decision on it.** `log.py report` then shows, from your own reviews, what each
+   reviewer adds:
+   - confirmed and unique findings, by severity;
+   - how often its lone findings are disputed;
+   - time and tokens.
+
+## When it's worth it
+- Agents write much of your code and you can't review every line yourself.
+- The change touches security, permissions, privacy, data sync, migrations or compatibility. In our trial, that's
+  where the high-severity bugs only one reviewer caught were.
+- You already have Codex or Antigravity signed in and want to know whether it's worth using for review.
+
+The cost is mainly the extra reviewers' tokens. Gemini's reviews are the largest and Codex's the smallest, and the
+merge and cross-checks add more. The reviewers run at the same time, so it adds little waiting. For changes that
+only touch docs or tests, or small low-risk ones, one reviewer is probably enough.
+
+## How the reviewers compared
+Our benchmark has 18 known bugs: real bugs that a later commit fixed, in curl, Django, Go, HAProxy, sudo-rs and
+other projects. Here is how each reviewer did on them, one run each, in November 2026:
 
 | Reviewer | caught | partly | missed | didn't run |
 |---|---|---|---|---|
@@ -76,18 +134,16 @@ Ask Claude Code for one: "multi-review my changes", "multi-review this branch ag
 review PR 42 too". To make it your reviewer for every code review, say so in your `CLAUDE.md`, for example: "When I
 ask for a code review, use the multi-review skill."
 
-What happens:
-1. `log.py plan` says which reviewers run for this repository. Untracked files that look sensitive stop the review
-   until you say so: they would go to every provider.
-2. The reviewers run at the same time, blind. Claude runs its built-in `code-review` as an agent, Codex runs `codex
-   review` read-only, and Gemini runs a prompted review on a read-only copy.
-3. Claude merges the findings by root cause, never dropping or softening one, with one severity scale for all.
-4. Each finding only one reviewer reported goes to the others to check: real, not a bug, taste, or unsure.
-5. You get one table, most severe first, with the disputes marked. Your decision on each (fixed, later, won't fix,
-   not a bug, taste) goes in the log.
+Before anything is sent, `log.py plan` says which reviewers will run for this repository. Untracked files that look
+sensitive stop the review until you say so, because they would go to every provider.
 
-`log.py report` then compares the reviewers over every review: findings confirmed, unique finds (high severity
-especially), how often each one's lone findings were disputed, time, tokens, and how strict each is as a checker.
+Claude runs its built-in `code-review` as an agent and Codex runs `codex review` read-only. Gemini has no built-in
+reviewer, so it runs a prompted review on a read-only copy. Claude then merges the findings without dropping or
+softening any.
+
+You decide on each finding: fixed, later, won't fix, not a bug or taste. Your decision goes in the log.
+`log.py report` compares the reviewers over every review logged. It also shows how strict each one is when checking
+the others' findings.
 
 ## Safety
 - **What leaves your machine:** each enabled reviewer's provider receives the change and whatever its reviewer
