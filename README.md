@@ -9,7 +9,22 @@ other's results. Two of them are enough to start; the default is Claude and Code
 what, with each finding only one reviewer reported checked by the others. You also get a log that shows, on your own
 code, which reviewers are worth running.
 
-## Why
+https://github.com/user-attachments/assets/c1967b24-3a0d-40ee-b390-831fea4d2caa
+
+## Install
+As a plugin:
+```
+/plugin marketplace add metavert-io/multi-review
+/plugin install multi-review@multi-review
+```
+Or from a checkout, linking the skill into `~/.claude/skills`:
+```sh
+git clone https://github.com/metavert-io/multi-review && cd multi-review && ./install.sh
+```
+You need Claude Code, Python 3.10+ and git, plus a second reviewer's CLI signed in: `codex`, or Antigravity's `agy` for
+Gemini (see [Requirements](#requirements)). Then ask Claude Code to "multi-review my changes".
+
+## Why you should use this
 When agents write most of the code, review is where their mistakes get caught, and nobody reads every line at the
 speed an agent writes them. The easy reviewer is the agent that wrote the code, for example Claude Code's
 `/code-review` on code Claude Code wrote. A model checking its own kind of work tends to miss what it missed the
@@ -91,17 +106,6 @@ such, and the review goes ahead if at least two can run.
 - For Codex: the [`codex` CLI](https://github.com/openai/codex), signed in.
 - For Gemini: the Antigravity CLI `agy`, signed in. Gemini's reviews are the largest of the three, so a plan with
   generous limits helps.
-
-## Install
-As a plugin:
-```
-/plugin marketplace add metavert-io/multi-review
-/plugin install multi-review@multi-review
-```
-Or from a checkout, linking the skill into `~/.claude/skills`:
-```sh
-git clone https://github.com/metavert-io/multi-review && cd multi-review && ./install.sh
-```
 
 ## Settings
 `~/.config/multi-review/config.json` (`$MULTI_REVIEW_CONFIG` to put it elsewhere). Every key is optional:
